@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="ROBOTS" content="NOODP" />
+    <meta name="viewport" content="initial-scale=1" />
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <title>CCCD</title>
+  </head>
+  <body>
+    <div id="qr-reader" style="width: 500px"></div>
+    <div id="qr-reader-results"></div>
+    <script>
+      const html5QrcodeScanner = new Html5QrcodeScanner('qr-reader', {
+        fps: 10,
+        qrbox: 250,
+      });
+
+      function onScanSuccess(decodedText, decodedResult) {
+        // handle the scanned QR code data
+        document.getElementById(
+          'qr-reader-results'
+        ).innerText = `QR Code: ${decodedText}`;
+        html5QrcodeScanner.clear(); // Stop scanning after success
+      }
+
+      function onScanError(errorMessage) {
+        // handle scan error
+        console.error(`QR Code Scan Error: ${errorMessage}`);
+      }
+
+      html5QrcodeScanner.render(onScanSuccess, onScanError);
+    </script>
+  </body>
+</html>
